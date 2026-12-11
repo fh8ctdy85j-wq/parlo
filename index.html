@@ -2276,7 +2276,7 @@ function gUse(){let u={};try{u=JSON.parse(localStorage.getItem(GUSE)||"{}")||{}}
   if(u.day!==t){u.day=t;u.n=0;u.tok=0}if(u.month!==m){u.month=m;u.mn=0;u.mtok=0}return u}
 function gCount(tok){const u=gUse();u.n++;u.tok+=tok;u.mn++;u.mtok+=tok;try{localStorage.setItem(GUSE,JSON.stringify(u))}catch(e){}gShowUse()}
 function gShowUse(){const e=$("#gUse");if(!e)return;const u=gUse(),f=x=>x.toLocaleString("de-DE");
-  e.textContent="Heute: "+u.n+(u.n===1?" Antwort":" Antworten")+" · "+f(u.tok)+" Tokens · Diesen Monat: "+u.mn+" · "+f(u.mtok)+" Tokens"}
+  e.textContent="Heute: "+f(u.n)+(u.n===1?" Antwort":" Antworten")+" · Diesen Monat: "+f(u.mn)}
 // Fragt Google, welche Flash-Modelle es gerade gibt (neueste zuerst)
 async function gModels(key){try{
   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":key}});
